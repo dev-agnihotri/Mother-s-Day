@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Maa Tribute - Warm Desi Design System
+   Colors inspired by haldi, subah ki dhoop, and ghar ka ehsaas
+*/
+
+@layer base {
+  :root {
+    /* Warm haldi/sunlight tones */
+    --background: 45 30% 96%;
+    --foreground: 25 30% 18%;
+
+    /* Card - like old diary paper */
+    --card: 40 35% 94%;
+    --card-foreground: 25 30% 18%;
+
+    --popover: 40 35% 94%;
+    --popover-foreground: 25 30% 18%;
+
+    /* Primary - Haldi Yellow (warm turmeric) */
+    --primary: 42 85% 55%;
+    --primary-foreground: 25 40% 15%;
+
+    /* Secondary - Warm cream */
+    --secondary: 38 30% 88%;
+    --secondary-foreground: 25 30% 25%;
+
+    /* Muted - Soft sepia */
+    --muted: 35 25% 90%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Accent - Light brown/chai */
+    --accent: 30 35% 75%;
+    --accent-foreground: 25 35% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 25% 82%;
+    --input: 35 25% 85%;
+    --ring: 42 85% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for emotional elements */
+    --glow: 42 90% 65%;
+    --diya: 35 95% 50%;
+    --paper: 40 40% 95%;
+    --ink: 25 35% 25%;
+    --warmth: 38 80% 70%;
+
+    --sidebar-background: 40 30% 96%;
+    --sidebar-foreground: 25 30% 25%;
+    --sidebar-primary: 42 85% 55%;
+    --sidebar-primary-foreground: 25 40% 15%;
+    --sidebar-accent: 38 30% 88%;
+    --sidebar-accent-foreground: 25 30% 25%;
+    --sidebar-border: 35 25% 82%;
+    --sidebar-ring: 42 85% 55%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 25% 92%;
+
+    --card: 25 22% 14%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 25 22% 14%;
+    --popover-foreground: 40 25% 92%;
+
+    --primary: 42 80% 50%;
+    --primary-foreground: 25 35% 10%;
+
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 40 25% 90%;
+
+    --muted: 25 18% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 30 30% 25%;
+    --accent-foreground: 40 25% 92%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 18% 22%;
+    --input: 25 18% 22%;
+    --ring: 42 80% 50%;
+
+    --glow: 42 85% 45%;
+    --diya: 35 90% 45%;
+    --paper: 25 20% 15%;
+    --ink: 40 20% 80%;
+    --warmth: 38 70% 40%;
+
+    --sidebar-background: 25 22% 12%;
+    --sidebar-foreground: 40 25% 90%;
+    --sidebar-primary: 42 80% 50%;
+    --sidebar-primary-foreground: 25 35% 10%;
+    --sidebar-accent: 25 20% 20%;
+    --sidebar-accent-foreground: 40 25% 90%;
+    --sidebar-border: 25 18% 22%;
+    --sidebar-ring: 42 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-hindi;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Paper texture background */
+  .paper-texture {
+    background-image: 
+      radial-gradient(ellipse at 20% 30%, hsl(var(--warmth) / 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, hsl(var(--primary) / 0.08) 0%, transparent 50%);
+  }
+
+  /* Handwritten text style */
+  .handwritten {
+    @apply font-handwritten;
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+
+  /* Soft glow effect */
+  .soft-glow {
+    box-shadow: 0 0 40px hsl(var(--glow) / 0.3),
+                0 0 80px hsl(var(--glow) / 0.15);
+  }
+
+  /* Diya flame glow */
+  .diya-glow {
+    box-shadow: 0 0 20px hsl(var(--diya) / 0.6),
+                0 0 40px hsl(var(--diya) / 0.4),
+                0 0 60px hsl(var(--diya) / 0.2);
+  }
+
+  /* Light sparkle effect */
+  .sparkle {
+    position: relative;
+  }
+  
+  .sparkle::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+      hsl(var(--glow) / 0.4) 0%, 
+      transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .sparkle:active::after {
+    opacity: 1;
+  }
+
+  /* Scroll reveal animation helper */
+  .reveal-line {
+    @apply opacity-0 translate-y-4;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .reveal-line.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  /* Warm gradient overlays */
+  .gradient-sunrise {
+    background: linear-gradient(
+      to bottom,
+      hsl(42 90% 75% / 0.3) 0%,
+      hsl(38 80% 60% / 0.2) 50%,
+      transparent 100%
+    );
+  }
+
+  .gradient-warmth {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.15) 0%,
+      hsl(var(--warmth) / 0.1) 50%,
+      hsl(var(--accent) / 0.08) 100%
+    );
+  }
+
+  /* Subtle animation for photos */
+  .photo-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .photo-hover:hover {
+    @apply scale-[1.02];
+    filter: brightness(1.05);
+  }
+
+  /* Text shadow for emotional impact */
+  .text-warm-shadow {
+    text-shadow: 0 2px 10px hsl(var(--primary) / 0.3);
+  }
+}
